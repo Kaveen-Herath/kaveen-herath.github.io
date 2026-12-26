@@ -1,0 +1,28 @@
+
+media:
+  - name: project_posters
+    label: Project Posters
+    input: assets/projects
+    output: /assets/projects
+
+content:
+  - name: projects
+    label: Projects
+    path: content/projects
+    type: collection
+    format: json
+    filename: "{primary}.json"
+    fields:
+      - name: title
+        label: Project Name
+        type: string
+        required: true
+
+      - name: description
+        label: Description
+        type: text
+
+      - name: posters
+        label: Posters
+        type: image
+        list: true
