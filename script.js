@@ -260,3 +260,247 @@ document.addEventListener('DOMContentLoaded', () => {
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener noreferrer');
   });
+
+
+  /* ======================================
+   DYNAMIC PROJECT ARCHIVE
+====================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    const projectModal = document.getElementById("projectModal");
+    const closeProjectModal = document.getElementById("closeProjectModal");
+
+    const modalProjectTitle = document.getElementById("modalProjectTitle");
+    const modalProjectDescription = document.getElementById("modalProjectDescription");
+
+    const projectGallery = document.getElementById("projectGallery");
+
+    const posterLightbox = document.getElementById("posterLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    if (!projectsGrid) return;
+
+
+    /* LOAD PROJECTS */
+
+    async function loadProjects() {
+
+        try {
+
+            const indexResponse = await fetch("content/projects.json");
+
+            if (!indexResponse.ok) {
+                throw new Error("Could not load projects index");
+            }
+
+            const projectFiles = await indexResponse.json();
+
+            projectsGrid.innerHTML = "";
+
+            for (const file of projectFiles) {
+
+                const response = await fetch(
+                    `content/projects/${encodeURIComponent(file)}`
+                );
+
+                if (!response.ok) {
+                    console.error("Could not load project:", file);
+                    continue;
+                }
+
+                const project = await response.json();
+
+                createProjectCard(project);
+
+            }
+
+        } catch (error) {
+
+            console.error("Project loading error:", error);
+
+            projectsGrid.innerHTML = `
+                <p>Projects could not be loaded. Please try again later.</p>
+            `;
+
+        }
+
+    }
+
+
+    /* CREATE PROJECT CARD */
+
+    function createProjectCard(project) {
+
+        const card = document.createElement("div");
+
+        card.className = "project-card";
+
+        const posters = Array.isArray(project.posters)
+            ? project.posters
+            : [];
+
+        const previewImage = posters[0] || "";
+
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "project-card-image";
+
+        const image = document.createElement("img");
+        image.src = previewImage;
+        image.alt = project.title || "Project poster";
+        image.loading = "lazy";
+
+        imageContainer.appendChild(image);
+
+        const info = document.createElement("div");
+        info.className = "project-card-info";
+
+        const title = document.createElement("h3");
+        title.textContent = project.title || "Untitled Project";
+
+        const description = document.createElement("p");
+        description.textContent = project.description || "";
+
+        const count = document.createElement("span");
+        count.className = "project-card-count";
+        count.textContent = `${posters.length} POSTER${posters.length === 1 ? "" : "S"}`;
+
+        info.appendChild(title);
+        info.appendChild(description);
+        info.appendChild(count);
+
+        card.appendChild(imageContainer);
+        card.appendChild(info);
+
+        card.addEventListener("click", () => {
+            openProject(project);
+        });
+
+        projectsGrid.appendChild(card);
+
+    }
+
+
+    /* OPEN PROJECT GALLERY */
+
+    function openProject(project) {
+
+        modalProjectTitle.textContent = project.title || "Project";
+
+        modalProjectDescription.textContent =
+            project.description || "";
+
+        projectGallery.innerHTML = "";
+
+        const posters = Array.isArray(project.posters)
+            ? project.posters
+            : [];
+
+        posters.forEach((poster, index) => {
+
+            const item = document.createElement("div");
+            item.className = "project-gallery-item";
+
+            const image = document.createElement("img");
+
+            image.src = poster;
+            image.alt = `${project.title || "Project"} poster ${index + 1}`;
+            image.loading = "lazy";
+
+            image.addEventListener("click", () => {
+                openLightbox(poster);
+            });
+
+            item.appendChild(image);
+
+            projectGallery.appendChild(item);
+
+        });
+
+        projectModal.classList.add("show");
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    /* CLOSE PROJECT GALLERY */
+
+    function closeGallery() {
+
+        projectModal.classList.remove("show");
+
+        if (!posterLightbox.classList.contains("show")) {
+            document.body.style.overflow = "";
+        }
+
+    }
+
+    closeProjectModal.addEventListener("click", closeGallery);
+
+    projectModal.addEventListener("click", (event) => {
+
+        if (event.target === projectModal) {
+            closeGallery();
+        }
+
+    });
+
+
+    /* OPEN FULL POSTER */
+
+    function openLightbox(src) {
+
+        lightboxImage.src = src;
+
+        posterLightbox.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    /* CLOSE FULL POSTER */
+
+    function closePosterLightbox() {
+
+        posterLightbox.classList.remove("show");
+
+        if (!projectModal.classList.contains("show")) {
+            document.body.style.overflow = "";
+        }
+
+    }
+
+    closeLightbox.addEventListener("click", closePosterLightbox);
+
+    posterLightbox.addEventListener("click", (event) => {
+
+        if (event.target === posterLightbox) {
+            closePosterLightbox();
+        }
+
+    });
+
+
+    /* ESCAPE KEY */
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+
+            closePosterLightbox();
+            closeGallery();
+
+        }
+
+    });
+
+
+    /* START */
+
+    loadProjects();
+
+});
