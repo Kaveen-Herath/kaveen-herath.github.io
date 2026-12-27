@@ -2458,3 +2458,275 @@ body.project-window-open {
 }
 
 
+
+/* =============================================== */
+
+/* ==========================================
+   ARCHIVE - REFINED COMING SOON DESIGN
+========================================== */
+
+.archive-coming-soon {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  margin-top: 10px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid rgba(246,241,233,.19);
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255,159,67,.075),
+      transparent 55%
+    ),
+    rgba(8,8,8,.82);
+
+  backdrop-filter: blur(14px);
+}
+
+/* Top status */
+
+.archive-coming-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 0 22px;
+
+  border-bottom: 1px solid rgba(246,241,233,.12);
+
+  color: rgba(246,241,233,.58);
+  font-size: .62rem;
+  letter-spacing: .16em;
+}
+
+/* Main content */
+
+.archive-coming-content {
+  width: min(650px, calc(100% - 36px));
+  margin: auto;
+  padding: 38px 0 30px;
+  text-align: center;
+}
+
+/* Folder icon */
+
+.archive-icon {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  margin: 0 auto 19px;
+
+  border: 1px solid rgba(255,159,67,.4);
+  border-radius: 13px;
+
+  background: rgba(255,159,67,.06);
+  color: #ffad59;
+
+  font-size: 1.5rem;
+}
+
+.archive-icon-plus {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+
+  border: 2px solid #101010;
+  border-radius: 50%;
+
+  background: #ff9f43;
+  color: #111;
+  font-size: 12px;
+}
+
+.archive-eyebrow {
+  margin: 0 0 13px;
+
+  color: #ffad59;
+  font-size: .59rem;
+  letter-spacing: .2em;
+}
+
+/* Heading */
+
+.archive-coming-content h3 {
+  margin: 0;
+
+  color: #f6f1e9;
+
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: .055em;
+}
+
+.archive-coming-content h3 span {
+  color: #ffad59;
+}
+
+/* Description */
+
+.archive-description {
+  max-width: 490px;
+
+  margin: 17px auto 25px;
+
+  color: rgba(246,241,233,.61);
+
+  font-size: .78rem;
+  line-height: 1.85;
+  letter-spacing: .025em;
+}
+
+/* Progress */
+
+.archive-progress {
+  width: min(390px, 100%);
+  margin: 0 auto 25px;
+  text-align: left;
+}
+
+.archive-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 9px;
+
+  color: rgba(246,241,233,.53);
+  font-size: .52rem;
+  letter-spacing: .13em;
+}
+
+.archive-progress-info span:last-child {
+  color: #ffad59;
+}
+
+.archive-progress-track {
+  height: 3px;
+  overflow: hidden;
+
+  border-radius: 10px;
+  background: rgba(246,241,233,.12);
+}
+
+.archive-progress-track span {
+  display: block;
+  width: 65%;
+  height: 100%;
+
+  border-radius: 10px;
+  background: #ff9f43;
+}
+
+/* Footer */
+
+.archive-coming-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+
+  padding-top: 19px;
+
+  border-top: 1px solid rgba(246,241,233,.12);
+
+  color: rgba(246,241,233,.48);
+  font-size: .51rem;
+  letter-spacing: .11em;
+}
+
+.archive-coming-footer i {
+  margin-right: 5px;
+  color: #ffad59;
+}
+
+.archive-coming-footer .archive-opening {
+  color: #ffad59;
+}
+
+/* Decorative corners */
+
+.archive-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255,159,67,.5);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.archive-corner-tl {
+  top: 10px;
+  left: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.archive-corner-br {
+  right: 10px;
+  bottom: 10px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Status animation */
+
+@keyframes archivePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .archive-coming-soon {
+    min-height: 450px;
+  }
+
+  .archive-coming-content {
+    padding: 35px 0 25px;
+  }
+
+  .archive-coming-content h3 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .archive-description {
+    font-size: .72rem;
+    padding: 0 5px;
+  }
+
+  .archive-coming-footer {
+    gap: 14px;
+    font-size: .46rem;
+  }
+
+  .archive-coming-top {
+    padding: 0 16px;
+    font-size: .49rem;
+  }
+
+  .archive-progress-info {
+    font-size: .46rem;
+  }
+}
